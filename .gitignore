@@ -1,0 +1,35 @@
+# Secrets
+.env
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audio cache / temp
+*.mp3
+!audio/*.mp3
+wwm_warbot_tts_*/
+
+# Logs
+*.log

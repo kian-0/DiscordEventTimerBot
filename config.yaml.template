@@ -1,0 +1,151 @@
+# ==============================================================================
+# Discord Event Timer Bot
+# ==============================================================================
+# Edit this file to change callouts, voice channels, or audio settings.
+# Restart the bots after editing.
+# ==============================================================================
+
+# Maximum timer length in seconds. 35 * 60 = 2100 = 35:00
+max_seconds: 2100
+
+# ------------------------------------------------------------------------------
+# Voice channels
+# ------------------------------------------------------------------------------
+# All voice channels the bot system might use. The primary bot will sit in
+# one of these by default; aux bots can be assigned to others on demand
+# from the control panel.
+#
+# Each entry needs:
+#   id    — voice channel Discord ID (right-click → Copy ID, with Developer
+#           Mode enabled in Discord settings)
+#   label — friendly name shown on the control panel
+#   tags  — which callout tags this channel should play. "all" = play
+#           everything. List specific tags to only play global + those tags.
+#
+# Tag matching is case-insensitive — "Team1" and "team1" are equivalent.
+# ------------------------------------------------------------------------------
+voice_channels:
+  - id: 1
+    label: "team1"
+    tags: [all, team1]
+  # - id: 2
+  #   label: "team2"
+  #   tags: [all, team2]
+  # - id: 3
+  #   label: "team3"
+  #   tags: [all, team3]
+
+# Optional: which VC the primary should join on startup. Defaults to the
+# first entry above. The primary can be moved to any of the channels above
+# at runtime via the panel's "Move primary to…" dropdown.
+# primary_default_voice_channel_id: 1
+
+# ------------------------------------------------------------------------------
+# Events (callouts)
+# ------------------------------------------------------------------------------
+# Each event has:
+#   at      — when to fire, counting DOWN from start. "10:00" = "when the
+#             timer reads 10:00 remaining"
+#   message — what the bot says (and the lookup key for pre-recorded files)
+#   tag     — which channels hear it. "all" by default. Set to a specific
+#             tag (e.g. "team1") to route to one team only.
+# ------------------------------------------------------------------------------
+events:
+  - at: "10:00"
+    message: "10 minute warning"
+    tag: all
+  - at: "09:00"
+    message: "9 minute warning"
+    tag: all
+  - at: "08:00"
+    message: "8 minute warning"
+    tag: all
+  - at: "07:00"
+    message: "7 minute warning"
+    tag: all
+  - at: "06:00"
+    message: "6 minute warning"
+    tag: all
+  - at: "05:00"
+    message: "5 minute warning"
+    tag: all
+  - at: "04:00"
+    message: "4 minute warning"
+    tag: all
+  - at: "03:00"
+    message: "3 minute warning"
+    tag: all
+  - at: "02:00"
+    message: "2 minute warning"
+    tag: all
+  - at: "01:00"
+    message: "1 minute warning"
+    tag: all
+  - at: "00:30"
+    message: "30 seconds left"
+    tag: all
+  - at: "00:00"
+    message: "0 seconds left"
+    tag: all
+
+# ------------------------------------------------------------------------------
+# Audio
+# ------------------------------------------------------------------------------
+# backend:
+#   gtts             — Google TTS, robotic but reliable, no API key
+#   edge_tts         — Microsoft Edge neural TTS, much nicer voice quality
+#                      Install with: uv sync --extra edge
+#   prerecorded_only — only play pre-recorded files; skip anything not mapped
+#
+# edge_tts_voice: voice for edge_tts. List voices with: edge-tts --list-voices
+#
+# prerecorded: map a callout message → audio file path.
+#   The KEY must match the "message" field above EXACTLY (case-sensitive).
+#   Paths are relative to where you run the launcher.
+# ------------------------------------------------------------------------------
+audio:
+  backend: gtts
+  edge_tts_voice: en-US-GuyNeural
+  prerecorded: {}
+    # Example:
+    # "30 seconds left": "audio/30_seconds.mp3"
+
+# ------------------------------------------------------------------------------
+# Special triggers (on-demand panel buttons)
+# ------------------------------------------------------------------------------
+# Buttons that fire a callout immediately instead of waiting on the timer.
+# These appear on row 4+ of the panel.
+#
+#   id      — unique identifier (letters/digits/underscore). Becomes the
+#             button's custom_id, so changing it after launch makes Discord
+#             clients refresh stale buttons.
+#   label   — text on the button
+#   style   — primary (blurple), success (green), danger (red), secondary (grey)
+#   type    — "single" or "sequence"
+#   tag     — routing tag, same as events
+#   row     — optional row 0-4. Defaults to 4 to avoid colliding with the
+#             timer/move/aux controls.
+#
+# For type=single:
+#   message — the callout
+# For type=sequence:
+#   messages — ordered list of callouts
+#   interval — seconds between each (decimals OK)
+# ------------------------------------------------------------------------------
+special_triggers:
+  - id: test
+    label: "Test"
+    style: primary
+    type: single
+    message: "Bots ready"
+    tag: all
+
+# ------------------------------------------------------------------------------
+# Permissions
+# ------------------------------------------------------------------------------
+# allowed_role_id: Discord role ID allowed to press panel buttons.
+#   null = anyone who can see the panel (good for testing)
+#   Set to an officer role ID before going live.
+# ------------------------------------------------------------------------------
+permissions:
+  allowed_role_id: null
